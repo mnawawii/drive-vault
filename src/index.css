@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: #111116;
+  color: #EDEAE2;
+  font-family: "Inter", sans-serif;
+}
+
+::selection {
+  background: #C9A227;
+  color: #111116;
+}
+
+/* Ticket-style dashed divider used on file rows */
+.ticket-notch::before,
+.ticket-notch::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #111116;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.ticket-notch::before { left: -7px; }
+.ticket-notch::after { right: -7px; }
+
+@keyframes unlock-sweep {
+  0% { transform: translateX(-120%); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+.unlock-sweep {
+  animation: unlock-sweep 2.2s ease-in-out infinite;
+}
